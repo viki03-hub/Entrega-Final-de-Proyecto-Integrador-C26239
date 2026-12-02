@@ -12,7 +12,7 @@ Sitio web de e-commerce dinámico e interactivo desarrollado como proyecto final
 
 ## Demo en vivo
 
-- **URL del proyecto:** `https://TU-USUARIO.github.io/ecommerce-proyecto/` *(o tu enlace de Netlify)*
+- **URL del proyecto:** https://viki03-hub.github.io/Entrega-Final-de-Proyecto-Integrador-C26239/
 
 ## Tecnologías utilizadas
 
