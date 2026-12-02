@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tienda online dinámica con catálogo consumido desde una API REST y carrito persistente en localStorage." />
+  <meta name="keywords" content="ecommerce, tienda online, productos, carrito de compras, javascript" />
+  <title>NovaShop | E-commerce Dinámico</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Navegación principal">
+      <a href="#inicio" class="brand-logo">NovaShop</a>
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#resenas">Reseñas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <button type="button" id="btn-toggle-carrito" class="btn btn-warning fw-semibold" aria-expanded="false" aria-controls="panel-carrito">
+        Carrito (<span id="contador-carrito">0</span>)
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero-section">
+      <div class="hero-content">
+        <h1>Tecnología y estilo en un solo lugar</h1>
+        <p>Explora el catálogo en tiempo real, arma tu carrito y guarda tu selección automáticamente.</p>
+        <div class="hero-media">
+          <img
+            src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"
+            alt="Reloj minimalista sobre superficie clara representando productos destacados de la tienda"
+            class="img-fluid rounded shadow-sm"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="productos" class="productos-section">
+      <h2>Productos</h2>
+      <p id="estado-productos" class="estado-msg" role="status" aria-live="polite">Cargando productos...</p>
+      <div id="lista-productos" class="productos-grid-flex"></div>
+    </section>
+
+    <section id="panel-carrito" class="carrito-section d-none" aria-label="Carrito de compras">
+      <div class="carrito-box">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h4 m-0">Tu Carrito</h2>
+          <button type="button" id="btn-cerrar-carrito" class="btn-close" aria-label="Cerrar carrito"></button>
+        </div>
+        <div id="items-carrito"></div>
+        <div class="carrito-resumen mt-3 pt-3 border-top">
+          <p class="fw-bold fs-5">Total: $<span id="total-carrito">0.00</span></p>
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="button" id="btn-simular-compra" class="btn btn-success">Simular compra</button>
+            <button type="button" id="btn-vaciar-carrito" class="btn btn-outline-danger">Vaciar</button>
+          </div>
+          <p id="mensaje-compra" class="mt-2 text-success fw-semibold" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="resenas" class="resenas-section">
+      <h2>Reseñas de clientes</h2>
+      <div class="resenas-grid">
+        <article class="resena-card">
+          <h3>Camila R.</h3>
+          <p>"El catálogo carga rápido y el carrito mantiene mis productos incluso cuando cierro el navegador."</p>
+        </article>
+        <article class="resena-card">
+          <h3>Martín G.</h3>
+          <p>"Muy fácil de usar desde el celular y el teclado. Todo claro y sin vueltas."</p>
+        </article>
+        <article class="resena-card">
+          <h3>Lucía P.</h3>
+          <p>"Buena variedad de artículos y actualización instantánea del total al cambiar cantidades."</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contacto" class="contacto-section">
+      <h2>Contacto</h2>
+      <form id="form-contacto" action="https://formspree.io/f/TU_CODIGO_FORMSPREE" method="POST" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo" />
+        </div>
+        <div class="campo">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" required placeholder="tu@correo.com" />
+        </div>
+        <div class="campo">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="4" required placeholder="¿En qué podemos ayudarte?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+        <p id="estado-formulario" class="mt-2" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>NovaShop — Proyecto Final de E-commerce. Desarrollado con HTML5, CSS3, Bootstrap y JavaScript.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
